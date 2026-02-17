@@ -6,6 +6,7 @@ use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
@@ -13,6 +14,15 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
+    public function index()
+    {
+        $user = auth()->user()->load('setting');
+
+        return Inertia::render('Dashboard', [
+            'yandex_link' => $user->setting?->yandex_link ?? ''
+        ]);
+    }
+
     /**
      * Display the user's profile form.
      */
